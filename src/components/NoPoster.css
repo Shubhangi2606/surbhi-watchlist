@@ -1,0 +1,120 @@
+.no-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(145deg, #130826 0%, #1e1030 50%, #0f0520 100%);
+  overflow: hidden;
+  border-radius: 0;
+}
+
+/* ── Animated dot-grid background ── */
+.np-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.np-grid-cell {
+  border: 0.5px solid rgba(192, 132, 252, 0.25);
+}
+
+/* ── Floating gradient orbs ── */
+.np-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: np-float 5s ease-in-out infinite alternate;
+}
+
+.np-orb--1 {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%);
+  top: -20px;
+  right: -20px;
+  animation-delay: 0s;
+}
+
+.np-orb--2 {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.25), transparent 70%);
+  bottom: -10px;
+  left: -10px;
+  animation-delay: 2s;
+}
+
+@keyframes np-float {
+  from { transform: translateY(0px) scale(1); }
+  to   { transform: translateY(-12px) scale(1.08); }
+}
+
+/* ── Film reel ── */
+.np-icon-wrap {
+  position: relative;
+  z-index: 1;
+  animation: np-spin 12s linear infinite;
+}
+
+@keyframes np-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.no-poster--normal .np-reel {
+  width: 52px;
+  height: 52px;
+}
+
+.no-poster--small .np-reel {
+  width: 38px;
+  height: 38px;
+}
+
+/* ── Initials badge ── */
+.np-initials,
+.np-no-title {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e9d5ff, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.no-poster--normal .np-initials,
+.no-poster--normal .np-no-title {
+  font-size: 1.6rem;
+}
+
+.no-poster--small .np-initials,
+.no-poster--small .np-no-title {
+  font-size: 1.1rem;
+}
+
+/* ── Label ── */
+.np-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(192, 132, 252, 0.45);
+}
+
+.no-poster--small .np-label {
+  font-size: 0.55rem;
+}

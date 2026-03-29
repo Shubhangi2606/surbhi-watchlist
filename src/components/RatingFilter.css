@@ -1,0 +1,72 @@
+.rating-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.rating-filter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(200, 170, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.rating-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rating-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 7px 16px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(200, 170, 255, 0.65);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.rating-pill:hover {
+  border-color: var(--pill-color);
+  color: var(--pill-color);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
+}
+
+.rating-pill.active {
+  background: color-mix(in srgb, var(--pill-color) 15%, transparent);
+  border-color: var(--pill-color);
+  color: var(--pill-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pill-color) 30%, transparent);
+}
+
+.pill-label {
+  line-height: 1;
+}
+
+.pill-count {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  min-width: 22px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.rating-pill.active .pill-count {
+  background: color-mix(in srgb, var(--pill-color) 25%, transparent);
+}

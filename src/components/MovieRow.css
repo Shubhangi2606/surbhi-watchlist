@@ -1,0 +1,240 @@
+.movie-row-section {
+  position: relative;
+  padding: 12px 0 32px;
+}
+
+.movie-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.movie-row-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.movie-row-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.movie-row-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.movie-row-subtitle {
+  font-size: 0.78rem;
+  color: rgba(200, 170, 255, 0.45);
+  margin: 3px 0 0;
+}
+
+.row-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.row-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(180, 140, 255, 0.08);
+  border: 1.5px solid rgba(180, 140, 255, 0.2);
+  color: #c084fc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.row-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.row-nav-btn:hover {
+  background: rgba(192, 132, 252, 0.18);
+  border-color: #c084fc;
+  transform: scale(1.1);
+}
+
+/* Track + Fades */
+.movie-row-track-wrapper {
+  position: relative;
+}
+
+.row-fade-left,
+.row-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.row-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #0d0719, transparent);
+}
+
+.row-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #0d0719, transparent);
+}
+
+.movie-row-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.movie-row-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Row Cards */
+.row-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 148px;
+  width: 148px;
+  scroll-snap-align: start;
+  background: rgba(30, 16, 48, 0.7);
+  border: 1px solid rgba(180, 140, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+  cursor: pointer;
+}
+
+.row-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(155, 93, 229, 0.3);
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.row-card-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.row-card-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.row-card:hover .row-card-poster {
+  transform: scale(1.07);
+}
+
+.row-card-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 5, 20, 0.96) 0%, rgba(10, 5, 20, 0.2) 50%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.row-card:hover .row-card-hover-overlay {
+  opacity: 1;
+}
+
+.row-card-overview {
+  color: #e9d5ff;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.row-card-rating {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(10, 5, 20, 0.82);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.row-card-info {
+  padding: 9px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.row-card-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f0e6ff;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.row-card-year {
+  font-size: 0.73rem;
+  color: rgba(200, 170, 255, 0.5);
+}
+
+/* Skeleton */
+.skeleton-row-card {
+  cursor: default;
+}
+
+.skeleton-poster-row {
+  width: 100%;
+  aspect-ratio: 2/3;
+}
+
+.skeleton-line {
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(120, 70, 200, 0.1) 25%,
+    rgba(180, 140, 255, 0.18) 50%,
+    rgba(120, 70, 200, 0.1) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}

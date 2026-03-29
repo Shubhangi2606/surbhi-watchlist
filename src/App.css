@@ -1,0 +1,300 @@
+/* ── Root Variables ── */
+:root {
+  --lavender: #e9d5ff;
+  --lavender-mid: #c084fc;
+  --purple-deep: #9b5de5;
+  --purple-dark: #6d28d9;
+  --bg-dark: #0d0719;
+  --bg-card: rgba(30, 16, 48, 0.75);
+  --text-primary: #f0e6ff;
+  --text-muted: rgba(200, 170, 255, 0.55);
+}
+
+/* ── Global Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── App Shell ── */
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Decorative Background Blobs ── */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.blob-1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #7c3aed, transparent);
+  top: -120px;
+  left: -100px;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #9b5de5, transparent);
+  top: 200px;
+  right: -80px;
+  opacity: 0.18;
+}
+
+.blob-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #6d28d9, transparent);
+  bottom: 80px;
+  left: 40%;
+  opacity: 0.12;
+}
+
+/* ── Header ── */
+.app-header {
+  position: relative;
+  z-index: 1;
+  padding: 52px 20px 40px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(109, 40, 217, 0.18) 0%,
+    transparent 100%
+  );
+  border-bottom: 1px solid rgba(180, 140, 255, 0.1);
+}
+
+.header-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+}
+
+.logo-text {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 50%, #9b5de5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── Main Content ── */
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 36px 24px 60px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Results Header ── */
+.results-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.results-label {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--lavender);
+}
+
+.results-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: rgba(155, 93, 229, 0.12);
+  border: 1px solid rgba(155, 93, 229, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── Load More ── */
+.load-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.load-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  background: transparent;
+  border: 1.5px solid rgba(180, 140, 255, 0.4);
+  color: #c084fc;
+  padding: 13px 36px;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+  letter-spacing: 0.4px;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: rgba(155, 93, 229, 0.15);
+  border-color: #c084fc;
+  color: #e9d5ff;
+  transform: translateY(-2px);
+}
+
+.load-more-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(192, 132, 252, 0.3);
+  border-top-color: #c084fc;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/* ── Footer ── */
+.app-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(180, 140, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.app-footer a {
+  color: #c084fc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Section Divider ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(180, 140, 255, 0.2), transparent);
+  margin: 8px 0 36px;
+}
+
+/* ── Search Results Section ── */
+.search-results-section {
+  padding-top: 4px;
+}
+
+/* ── Top Rated Section ── */
+.top-rated-section {
+  padding: 12px 0 32px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.movie-row-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.movie-row-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.movie-row-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.movie-row-subtitle {
+  font-size: 0.78rem;
+  color: rgba(200, 170, 255, 0.45);
+  margin: 3px 0 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .app-header {
+    padding: 36px 16px 28px;
+  }
+
+  .logo-text {
+    font-size: 1.7rem;
+  }
+
+  .app-main {
+    padding: 24px 16px 48px;
+  }
+
+  .results-label {
+    font-size: 1.15rem;
+  }
+}
